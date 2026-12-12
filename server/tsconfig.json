@@ -1,14 +1,3 @@
 {
-  "extends": "../tsconfig.base.json",
-  "compilerOptions": {
-    "lib": ["ES2022"],
-    "types": ["bun-types"],
-    "outDir": "./dist",
-    "rootDir": ".",
-    "tsBuildInfoFile": "./.tsbuildinfo.server",
-    "paths": {
-      "@space/privileged": ["./.generated/privileged.contract"]
-    }
-  },
-  "include": ["src/**/*", ".generated/**/*"]
+  "_catatan": "Berkas era artifact Muse — sudah digantikan aplikasi standalone: backend Rust Axum + SQLx di backend/, frontend di client/. Lihat README.md."
 }

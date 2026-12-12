@@ -1936,6 +1936,9 @@ if(admWaInput) admWaInput.addEventListener("keydown", function(e){
 function refToUrl(ref){
   if(!ref) return null;
   if(ref.indexOf("data:") === 0) return ref;
+  /* Backend standalone: snapshot merujuk berkas sebagai path
+     "/uploads/..." (App.tsx menjadikannya absolut terhadap origin). */
+  if(ref.indexOf("/") === 0 || /^https?:\/\//.test(ref)) return ref;
   if(ref.indexOf("blob:") === 0) return "./blobs/" + ref.slice("blob:".length);
   return null;
 }

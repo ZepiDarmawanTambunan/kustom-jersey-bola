@@ -1,13 +1,20 @@
+# Rust backend
+backend/target/
+target/
+
+# Frontend
 node_modules/
-dist/
-dist-cvm/
-.space-build/
-.space-build-cvm/
-.harness/
-audits/
+client/dist/
+.bun-cache/
+*.tsbuildinfo*
+
+# Runtime data (unggahan logo/katalog, database lokal)
+uploads/
 *.db
 *.db-wal
 *.db-shm
-*.tsbuildinfo*
+
+# Env & rahasia
 .env
 .env.*
+!.env.example

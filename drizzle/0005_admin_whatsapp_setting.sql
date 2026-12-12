@@ -1,5 +1,1 @@
-CREATE TABLE app_settings (
-  key TEXT PRIMARY KEY,
-  value TEXT NOT NULL,
-  updated_at INTEGER NOT NULL
-);
+-- Berkas era artifact Muse — sudah digantikan aplikasi standalone: backend Rust Axum + SQLx di backend/, frontend di client/. Lihat README.md.

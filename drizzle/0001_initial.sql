@@ -1,11 +1,1 @@
-CREATE TABLE entries (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  text TEXT NOT NULL,
-  created_at INTEGER NOT NULL
-);
---> statement-breakpoint
-CREATE TABLE entry_details (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  entry_id INTEGER NOT NULL,
-  text TEXT NOT NULL
-);
+-- Berkas era artifact Muse — sudah digantikan aplikasi standalone: backend Rust Axum + SQLx di backend/, frontend di client/. Lihat README.md.

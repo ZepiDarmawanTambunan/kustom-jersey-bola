@@ -1,33 +1,4 @@
-/* Web-font slot: uncomment the line below and put your font there. A web-font
-   @import must come before the Tailwind import — an @import placed after any
-   other rule is a build error, and it is reported against a line number in the
-   expanded Tailwind output, far past the end of this file, so the message
-   cannot point you at the mistake. */
-/* @import url('https://fonts.googleapis.com/css2?family=Your+Font:wght@400..700&display=swap'); */
-@import "tailwindcss";
-@import "tailwindcss-safe-area";
-
-@theme {
-  --text-xs: 12px;
-  --text-xs--line-height: 16px;
-  --text-sm: 14px;
-  --text-sm--line-height: 20px;
-  --text-base: 16px;
-  --text-base--line-height: 24px;
-  --text-lg: 18px;
-  --text-lg--line-height: 28px;
-  --text-xl: 20px;
-  --text-xl--line-height: 28px;
-  --text-2xl: 24px;
-  --text-2xl--line-height: 32px;
-  --text-3xl: 30px;
-  --text-3xl--line-height: 36px;
-  --text-4xl: 36px;
-  --text-4xl--line-height: 40px;
-  --text-5xl: 48px;
-  --text-5xl--line-height: 52px;
-}
-
+/* CSS aplikasi Kustom Jersey Bola — plain CSS standalone. */
 :root {
   color-scheme: light dark;
   --bg: #f2f2f7;
@@ -178,8 +149,8 @@
   .card-head small{display:block;font-family:"Barlow";text-transform:none;letter-spacing:0;color:var(--ink2);font-size:13.5px;margin-top:3px}
   label.flabel{display:block;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:14px 0 7px}
   label.flabel:first-of-type{margin-top:0}
-  input[type="text"],input[type="number"],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:10px 12px;font:inherit;font-size:16px}
-  input[type="text"]:focus,input[type="number"]:focus,select:focus,textarea:focus{outline:2px solid var(--volt);outline-offset:1px;border-color:transparent}
+  input[type="text"],input[type="number"],input[type="email"],input[type="password"],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:10px 12px;font:inherit;font-size:16px}
+  input[type="text"]:focus,input[type="number"]:focus,input[type="email"]:focus,input[type="password"]:focus,select:focus,textarea:focus{outline:2px solid var(--volt);outline-offset:1px;border-color:transparent}
   textarea{resize:vertical;min-height:96px;line-height:1.45}
   .seg button:disabled{opacity:.45;cursor:not-allowed}
   input[type="range"]{width:100%;accent-color:#e01e2e;min-height:32px}
@@ -810,3 +781,12 @@
     .order-design-photos{grid-template-columns:1fr 1fr;gap:8px}
     .order-design-photo figcaption{flex-wrap:wrap}
   }
+
+  /* ===== LOGIN ADMIN (standalone) ===== */
+  .admin-side-foot{display:flex;flex-direction:column;gap:8px}
+  .admin-login-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55)}
+  .admin-login-card{width:min(400px,100%);margin-bottom:0}
+  .admin-login-error{color:var(--danger);font-weight:600;font-size:14.5px;margin:12px 0 0}
+  .admin-login-actions{display:flex;gap:8px;margin-top:16px}
+  .admin-login-actions .btn{flex:1}
+  .admin-login-actions .btn:disabled{opacity:.6;cursor:wait}

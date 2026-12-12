@@ -1,8 +1,3 @@
 {
-  "description": "A custom football jersey ordering web app with a customer design page (templates, garment types, collars, fonts, add-ons, player roster, pricing) and an admin area with a sidebar; in this server version the admin-uploaded catalog is stored on the server and customer orders are saved and appear in the admin order list.",
-  "entry": "client/dist/index.html",
-  "name": "Kustom Jersey Bola — Server",
-  "platformVersion": 33,
-  "runtime": "typescript",
-  "slug": "kustom-jersey-bola-server"
+  "_catatan": "Berkas era artifact Muse — sudah digantikan aplikasi standalone: backend Rust Axum + SQLx di backend/, frontend di client/. Lihat README.md."
 }
