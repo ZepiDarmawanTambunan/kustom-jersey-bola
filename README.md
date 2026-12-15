@@ -55,7 +55,8 @@ dummy × 5 jenis pakaian, 6 kerah, 3 font, tambahan lengan panjang, dan
 - Email: `admin@jersey.id`
 - Password: `admin12345`
 
-> ⚠️ **Wajib ganti password sesudah login pertama** (endpoint
+> ⚠️ **Wajib ganti password sesudah login pertama** lewat menu admin
+> **Konfigurasi → Password Admin** (atau endpoint
 > `POST /api/admin/change-password`), dan ganti `JWT_SECRET` di `.env`.
 > Nilai seed bisa diganti lewat env `ADMIN_SEED_EMAIL` /
 > `ADMIN_SEED_PASSWORD` sebelum pertama kali jalan.

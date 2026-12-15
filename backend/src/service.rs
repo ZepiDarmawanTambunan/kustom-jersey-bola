@@ -424,7 +424,9 @@ pub async fn change_password(
         .await?
         .ok_or_else(|| AppError::unauthorized("Sesi admin tidak valid — silakan login lagi."))?;
     if !verify_password(current_password, &row.password_hash) {
-        return Err(AppError::unauthorized("Password saat ini salah."));
+        // 400, bukan 401: sesi admin masih valid, yang salah hanya
+        // isian form — klien tidak boleh ikut me-logout admin.
+        return Err(AppError::validation("Password saat ini salah."));
     }
     let password_hash = hash_password(new_password)?;
     sqlx::query("UPDATE admins SET password_hash = ?, updated_at = ? WHERE id = ?")

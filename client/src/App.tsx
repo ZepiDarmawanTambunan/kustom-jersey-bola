@@ -285,6 +285,55 @@ export function App() {
         });
         foot.appendChild(btn);
       }
+
+      // Form ganti password admin (Konfigurasi → Password Admin).
+      // Password saat ini yang salah dijawab server 400, jadi sesi
+      // tidak ikut ter-logout; 401 tetap berarti sesi kedaluwarsa.
+      const pwForm = el.querySelector<HTMLFormElement>("#admPwForm");
+      if (pwForm && !pwForm.dataset.wired) {
+        pwForm.dataset.wired = "1";
+        pwForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const current =
+            el.querySelector<HTMLInputElement>("#admPwCurrent");
+          const next = el.querySelector<HTMLInputElement>("#admPwNew");
+          const confirm =
+            el.querySelector<HTMLInputElement>("#admPwConfirm");
+          const status = el.querySelector<HTMLElement>("#admPwStatus");
+          const submit =
+            el.querySelector<HTMLButtonElement>("#btnAdmPwSave");
+          if (!current || !next || !confirm || !status || !submit) return;
+          if (next.value.length < 8) {
+            status.textContent = "Password baru minimal 8 karakter.";
+            return;
+          }
+          if (next.value !== confirm.value) {
+            status.textContent = "Ulangi password baru tidak sama.";
+            return;
+          }
+          submit.disabled = true;
+          status.textContent = "Mengganti password…";
+          api
+            .changePassword(current.value, next.value)
+            .then(() => {
+              current.value = "";
+              next.value = "";
+              confirm.value = "";
+              status.textContent =
+                "Password berhasil diganti. Login berikutnya pakai password baru.";
+            })
+            .catch((err: unknown) => {
+              handleUnauthorized(err);
+              status.textContent =
+                err instanceof Error && err.message
+                  ? err.message
+                  : "Ganti password gagal — coba lagi.";
+            })
+            .finally(() => {
+              submit.disabled = false;
+            });
+        });
+      }
     }
 
     requestAdminLogin = () => {

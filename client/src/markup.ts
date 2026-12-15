@@ -386,6 +386,18 @@ export const MARKUP = `
       <button type="button" class="btn btn-dark" id="btnAdmWaSave">Simpan Nomor WhatsApp</button>
     </div>
     <p class="hint" id="admWaStatus">Memuat nomor WhatsApp admin…</p>
+    <h3 class="adm-wa-title">Password Admin</h3>
+    <p class="sub">Ganti password login admin di sini — wajib dilakukan sesudah login pertama dengan password bawaan.</p>
+    <form class="adm-pw-form" id="admPwForm">
+      <label class="sr-only" for="admPwCurrent">Password saat ini</label>
+      <input type="password" id="admPwCurrent" autocomplete="current-password" placeholder="Password saat ini" required />
+      <label class="sr-only" for="admPwNew">Password baru</label>
+      <input type="password" id="admPwNew" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Password baru (min. 8 karakter)" required />
+      <label class="sr-only" for="admPwConfirm">Ulangi password baru</label>
+      <input type="password" id="admPwConfirm" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Ulangi password baru" required />
+      <button type="submit" class="btn btn-dark" id="btnAdmPwSave">Ganti Password</button>
+    </form>
+    <p class="hint" id="admPwStatus" role="status" aria-live="polite"></p>
     <h3 class="adm-wa-title">Katalog</h3>
     <p class="sub">Katalog tersimpan otomatis di server. Unduh seluruh katalog (termasuk hasil upload) sebagai berkas cadangan, lalu muat lagi kapan pun dibutuhkan.</p>
     <div class="admin-config-actions">

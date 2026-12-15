@@ -646,6 +646,8 @@
   .adm-wa-form{display:flex;gap:8px;flex-wrap:wrap}
   .adm-wa-form input{flex:1;min-width:210px}
   #admWaStatus{margin:8px 0 4px}
+  .adm-pw-form{display:grid;gap:8px;max-width:420px}
+  #admPwStatus{margin:8px 0 4px}
   .summary a.btn{text-decoration:none}
   .summary a.btn[hidden]{display:none}
   /* form pemesan di ringkasan customer */
